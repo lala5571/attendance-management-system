@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+</head>
+<body>
+    <h2>Teacher Dashboard</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+    <hr>
+    <h3>Students</h3>
+    <ul>
+        {% for student in students %}
+            <li>{{ student.name }} - 
+                <a href="{{ url_for('mark_attendance', student_id=student.id) }}">Mark Attendance</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
